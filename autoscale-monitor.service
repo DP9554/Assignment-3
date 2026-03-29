@@ -1,0 +1,22 @@
+[Unit]
+Description=Auto-Scale Monitor Service
+Documentation=https://github.com/DP9554/Assignment-3
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/opt/autoscale/monitor.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=autoscale-monitor
+
+# Environment variables (override GCP settings here if needed)
+# Environment=GCP_PROJECT=my-project-123
+# Environment=GCP_ZONE=us-central1-a
+
+[Install]
+WantedBy=multi-user.target

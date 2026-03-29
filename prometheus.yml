@@ -1,0 +1,32 @@
+# =============================================================================
+# File: local-vm/monitoring/prometheus.yml
+# Description: Prometheus configuration — scrapes Node Exporter metrics
+#              from the local VM every 15 seconds.
+# =============================================================================
+
+global:
+  scrape_interval: 15s          # Scrape every 15 seconds
+  evaluation_interval: 15s      # Evaluate alerting rules every 15 seconds
+  scrape_timeout: 10s
+
+# Alerting (optional — configure Alertmanager if needed)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['localhost:9093']
+
+scrape_configs:
+  # Node Exporter — system metrics (CPU, RAM, Disk, Network)
+  - job_name: 'node_exporter'
+    static_configs:
+      - targets: ['localhost:9100']
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: instance
+        regex: '([^:]+)(:[0-9]+)?'
+        replacement: '${1}'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
